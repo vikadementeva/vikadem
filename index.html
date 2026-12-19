@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Портфолио Виктории Дементьевой — веб-дизайн и UI/UX. Концепции сайтов и цифровых продуктов с характером, ясной структурой и вниманием к деталям.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Виктория Дементьева — Web Designer & UI/UX">
+  <meta property="og:description" content="Веб-дизайн и UI/UX. Избранные концепт-проекты и контакты.">
+  <title>Виктория Дементьева — Web Designer & UI/UX</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-hover: #171717;
+      --text: #f4f4f0;
+      --muted: #929292;
+      --accent: #c9a961;
+      --accent-soft: rgba(201, 169, 97, 0.12);
+      --border: #292929;
+      --font-body: 'DM Sans', sans-serif;
+      --font-display: 'Manrope', sans-serif;
+      --content-width: 1160px;
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    ::selection {
+      color: var(--bg);
+      background: var(--accent);
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10000;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #111;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(var(--content-width), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    /* Лёгкая текстура на фоне */
+    .grain {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+
+    /* Кастомный курсор работает только с мышью */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      z-index: 10001;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--text);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(244, 244, 240, 0.35);
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .cursor-ring.is-hovering {
+      width: 52px;
+      height: 52px;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .has-custom-cursor,
+    .has-custom-cursor a,
+    .has-custom-cursor button {
+      cursor: none;
+    }
+
+    .has-custom-cursor .cursor-dot,
+    .has-custom-cursor .cursor-ring {
+      opacity: 1;
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(900px, 100svh);
+      place-items: center;
+      padding: 112px 0 88px;
+      isolation: isolate;
+      text-align: center;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 46%;
+      left: 50%;
+      width: min(780px, 80vw);
+      aspect-ratio: 1;
+      content: '';
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 169, 97, 0.11) 0%, rgba(201, 169, 97, 0.035) 35%, transparent 68%);
+      filter: blur(26px);
+      animation: glow 12s ease-in-out infinite alternate;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title,
+    .section-title,
+    .contact-title {
+      font-family: var(--font-display);
+    }
+
+    .hero-title {
+      margin: 0 0 32px;
+      font-size: clamp(3.2rem, 9.2vw, 8rem);
+      font-weight: 600;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .word {
+      display: inline-block;
+      animation: title-in 0.9s var(--ease-out) both;
+    }
+
+    .hero-title .line:nth-child(2) .word {
+      animation-delay: 0.12s;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+      line-height: 1.8;
+    }
+
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-action {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.72);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-action:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero-action--primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #111;
+    }
+
+    .hero-action--primary:hover {
+      background: #d7ba78;
+      color: #111;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .scroll-indicator::after {
+      display: block;
+      width: 1px;
+      height: 42px;
+      margin: 14px auto 0;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      content: '';
+      transform-origin: top;
+      animation: scroll-line 2.2s ease-in-out infinite;
+    }
+
+    /* Бегущая строка с технологиями */
+    .marquee {
+      overflow: hidden;
+      padding: 24px 0;
+      border-block: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 42px;
+      padding-right: 42px;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 42px;
+      color: #a0a0a0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.8vw, 2rem);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .marquee-item::after {
+      color: var(--accent);
+      content: '✦';
+      font-size: 0.55em;
+    }
+
+    /* Общие блоки */
+    section:not(.hero) {
+      padding-block: clamp(76px, 10vw, 124px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(38px, 6vw, 68px);
+    }
+
+    .section-kicker {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+    }
+
+    /* Обо мне */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr);
+      gap: clamp(38px, 8vw, 100px);
+      align-items: start;
+    }
+
+    .about-lead {
+      max-width: 340px;
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .about-text p {
+      margin: 0 0 24px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlight {
+      display: block;
+      margin: 34px 0;
+      padding: 4px 0 4px 22px;
+      border-left: 2px solid var(--accent);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Опыт */
+    .exp-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 28px;
+      gap: 32px;
+      align-items: start;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.35s var(--ease-out);
+    }
+
+    .exp-item:hover {
+      padding-inline: 10px;
+    }
+
+    .exp-year {
+      padding-top: 5px;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .exp-content h3 {
+      margin: 0 0 7px;
+      color: var(--text);
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: color 0.25s ease;
+    }
+
+    .exp-item:hover .exp-content h3 {
+      color: var(--accent);
+    }
+
+    .company {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .exp-content p {
+      max-width: 690px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .exp-arrow {
+      padding-top: 2px;
+      color: #555;
+      font-size: 1.35rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .exp-item:hover .exp-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* Проекты */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: clamp(25px, 3.4vw, 38px);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .project-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      content: '';
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 169, 97, 0.45);
+      background: var(--surface-hover);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      color: var(--muted);
+      font-size: 0.73rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .project-index {
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    .project-type {
+      text-align: right;
+    }
+
+    .project-info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project-info h3 {
+      margin: 0 0 13px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      transition: color 0.25s ease;
+    }
+
+    .project-card:hover .project-info h3 {
+      color: var(--accent);
+    }
+
+    .project-info p {
+      flex: 1;
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 27px;
+    }
+
+    .tech-tag {
+      padding: 6px 11px;
+      border: 1px solid #333;
+      border-radius: 999px;
+      color: #b0b0b0;
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1.4;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card:hover .tech-tag {
+      border-color: rgba(201, 169, 97, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: gap 0.25s ease, color 0.25s ease;
+    }
+
+    .project-card:hover .project-link {
+      gap: 14px;
+      color: var(--accent);
+    }
+
+    /* Контакты */
+    .contact {
+      padding-block: clamp(105px, 13vw, 160px) !important;
+      text-align: center;
+    }
+
+    .contact-title {
+      margin: 0 0 42px;
+      font-size: clamp(3rem, 8.5vw, 7rem);
+      font-weight: 600;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    .contact-note {
+      max-width: 520px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 25px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Подвал */
+    footer {
+      padding: 48px 0 28px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 48px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand h2 {
+      margin: 0 0 11px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .footer-brand p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(32px, 6vw, 76px);
+    }
+
+    .footer-col h3 {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-col a {
+      color: var(--text);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Анимации включаются скриптом: без JS контент всё равно виден */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.08s !important; }
+    .delay-2 { transition-delay: 0.16s !important; }
+    .delay-3 { transition-delay: 0.24s !important; }
+
+    @keyframes glow {
+      from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    @keyframes title-in {
+      from { opacity: 0; transform: translateY(45%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scroll-line {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.55); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Планшеты и телефоны */
+    @media (max-width: 800px) {
+      .wrap {
+        width: min(100% - 48px, var(--content-width));
+      }
+
+      .hero {
+        min-height: 820px;
+        min-height: min(820px, 100svh);
+        padding-block: 105px 100px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-lead {
+        max-width: 560px;
+      }
+
+      .exp-item {
+        grid-template-columns: 118px minmax(0, 1fr) 20px;
+        gap: 20px;
+      }
+
+      .projects-grid {
+        gap: 14px;
+      }
+
+      .project-card {
+        min-height: 350px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 40px);
+      }
+
+      .hero {
+        min-height: 760px;
+        min-height: 94svh;
+        padding: 100px 0 110px;
+      }
+
+      .hero-meta {
+        gap: 9px 11px;
+        margin-bottom: 25px;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-title {
+        margin-bottom: 25px;
+        font-size: clamp(3rem, 13vw, 5rem);
+        letter-spacing: -0.07em;
+      }
+
+      .hero-desc {
+        font-size: 0.98rem;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        gap: 9px;
+        margin-top: 27px;
+      }
+
+      .hero-action {
+        min-height: 45px;
+        padding: 10px 15px;
+        font-size: 0.84rem;
+      }
+
+      .scroll-indicator {
+        bottom: 22px;
+      }
+
+      .marquee {
+        padding-block: 19px;
+      }
+
+      .marquee-group,
+      .marquee-item {
+        gap: 26px;
+      }
+
+      .marquee-group {
+        padding-right: 26px;
+      }
+
+      .section-header {
+        margin-bottom: 34px;
+      }
+
+      .section-title {
+        font-size: clamp(2.25rem, 10vw, 3.2rem);
+      }
+
+      .section-kicker {
+        display: none;
+      }
+
+      .about-text {
+        font-size: 0.98rem;
+      }
+
+      .about-highlight {
+        margin: 27px 0;
+        padding-left: 17px;
+        font-size: 1.25rem;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr 22px;
+        gap: 8px 14px;
+        padding: 27px 0;
+      }
+
+      .exp-year {
+        grid-column: 1 / -1;
+        padding: 0;
+        font-size: 0.82rem;
+      }
+
+      .exp-content h3 {
+        font-size: 1.1rem;
+      }
+
+      .exp-content p {
+        font-size: 0.92rem;
+      }
+
+      .exp-arrow {
+        display: none;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .project-card {
+        min-height: 0;
+        padding: 25px;
+      }
+
+      .project-top {
+        margin-bottom: 26px;
+      }
+
+      .project-info h3 {
+        font-size: 1.4rem;
+      }
+
+      .project-info p {
+        margin-bottom: 22px;
+      }
+
+      .contact-title {
+        margin-bottom: 25px;
+        font-size: clamp(3rem, 13vw, 5rem);
+      }
+
+      .contact-note {
+        font-size: 0.94rem;
+      }
+
+      .contact-links {
+        gap: 9px;
+      }
+
+      .contact-link {
+        min-height: 48px;
+        padding: 11px 18px;
+        font-size: 0.9rem;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 34px;
+      }
+
+      .footer-nav {
+        gap: 34px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 7px;
+        font-size: 0.77rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .marquee-track {
+        animation: none;
+      }
+
+      .scroll-indicator::after {
+        animation: none;
+      }
+    }
+  
+    /* Project thumbnails: each case gets its own photographic cover. */
+    .project-card { padding: 14px; border-radius: 7px; }
+    .project-preview {
+      position:relative; width:100%; height:190px; margin-bottom:25px; overflow:hidden;
+      isolation:isolate; background:#28251e;
+    }
+    /* Единая мягкая цветокоррекция: приглушённые оттенки и тёплый свет под золото сайта. */
+    .project-preview::before {
+      content:''; position:absolute; z-index:-1; inset:0;
+      background-image:linear-gradient(0deg,rgba(14,14,13,.44),rgba(193,168,117,.12)),var(--preview-image);
+      background-position:center; background-size:cover;
+      filter:sepia(.16) saturate(.78) brightness(.84) contrast(1.04);
+      transform:scale(1.015);
+      transition:filter .35s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+    }
+    .project-preview::after { content:'↗'; position:absolute; z-index:2; right:14px; top:14px; width:34px; height:34px; border:1px solid rgba(238,232,218,.56); border-radius:50%; display:grid; place-items:center; color:#f1e8d5; font-size:15px; background:rgba(14,14,13,.24); backdrop-filter:blur(5px); }
+    .project-preview span { position:absolute; z-index:2; left:15px; bottom:14px; color:#f0e9da; font-size:9px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.45); }
+    .project-top { margin-bottom:20px; }
+    .project-info { padding:0 8px 8px; }
+    .project-card:hover .project-preview::before { filter:sepia(.10) saturate(.88) brightness(.91) contrast(1.04); transform:scale(1.045); }
+    @media(max-width:600px){ .project-preview{height:170px;margin-bottom:19px}.project-card{padding:10px} }
+
+
+
+    /* Финальная визуальная настройка: меньше эффектов, больше воздуха и ясности. */
+    :root {
+      --bg: #0e0e0d;
+      --surface: #151513;
+      --surface-hover: #1b1a17;
+      --text: #eeece6;
+      --muted: #aaa69d;
+      --accent: #c1a875;
+      --accent-soft: rgba(193, 168, 117, 0.10);
+      --border: #302e29;
+      --content-width: 1120px;
+    }
+
+    body { font-size: 15.5px; }
+    .grain { opacity: 0.009; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+    .hero::before {
+      width: min(660px, 72vw);
+      background: radial-gradient(circle, rgba(193,168,117,.07) 0%, rgba(193,168,117,.02) 38%, transparent 68%);
+      filter: blur(36px);
+      animation: none;
+    }
+    .hero-title { font-weight: 600; letter-spacing: -.065em; }
+    .hero-desc { max-width: 610px; }
+    .marquee { padding: 18px 0; background: #121210; }
+    /* Спокойная бегущая строка под первым экраном — как в ранней версии портфолио. */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      justify-content: flex-start;
+      animation: marquee 36s linear infinite;
+      will-change: transform;
+    }
+    .marquee-group {
+      display: flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 30px;
+      padding: 0 30px 0 0;
+    }
+    .marquee-group[aria-hidden="true"] { display: flex; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      color: #b8b3a8;
+      font-family: var(--font-body);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-item::after { margin-left: 0; font-size: .65em; color: #9e895f; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .section-title { letter-spacing: -.045em; }
+    .about-text { color: #b4b0a7; }
+    .about-highlight { border-left-color: #9e895f; }
+    .exp-item { transition: background .25s ease, padding .25s ease; }
+    .exp-item:hover { background: rgba(255,255,255,.015); }
+    .project-card {
+      border-radius: 8px;
+      background: #141412;
+      transition: border-color .25s ease, background .25s ease, transform .25s ease;
+      box-shadow: none;
+    }
+    .project-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+    .project-preview { border-radius: 5px; }
+    .js .reveal { transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .delay-1, .delay-2, .delay-3 { transition-delay: .04s !important; }
+
+    .pricing-section { padding-block: clamp(76px, 10vw, 124px); }
+    .pricing-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin: -20px 0 0;
+      padding: 26px 28px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #141412;
+    }
+    .pricing-intro p { max-width: 590px; margin: 0; color: #c2beb5; font-size: 1rem; line-height: 1.75; }
+    .pricing-note { display: block; margin-top: 8px; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .calculator-open {
+      display: inline-flex;
+      flex: 0 0 auto;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 12px 19px;
+      border: 1px solid #b39b6c;
+      border-radius: 6px;
+      background: #b39b6c;
+      color: #171611;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .calculator-open:hover { transform: translateY(-2px); background: #c5ae80; border-color: #c5ae80; }
+    .calculator-open:focus-visible, .modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .price-modal {
+      width: min(790px, calc(100vw - 28px));
+      max-width: 790px;
+      max-height: min(88dvh, 760px);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #3b3932;
+      border-radius: 12px;
+      background: #171713;
+      color: var(--text);
+      box-shadow: 0 28px 90px rgba(0,0,0,.48);
+    }
+    .price-modal::backdrop { background: rgba(6,6,5,.78); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+    .price-modal[open] { animation: modal-in .22s ease-out both; }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-card { display: flex; max-height: min(88dvh, 760px); flex-direction: column; }
+    .modal-head {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 25px 27px 19px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-kicker { display: block; margin-bottom: 8px; color: #b39b6c; font-size: .67rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+    .modal-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; }
+    .modal-subtitle { max-width: 530px; margin: 8px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+    .modal-close {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #3a3832;
+      border-radius: 50%;
+      background: transparent;
+      color: #c6c1b6;
+      font: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+    .modal-close:hover { border-color: #a38e64; background: rgba(179,155,108,.1); color: #e8dfce; }
+    .modal-body { overflow: auto; padding: 21px 27px 25px; overscroll-behavior: contain; }
+    .calc-grid { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 17px; align-items: start; }
+    .calc-fields { min-width: 0; }
+    .calc-field + .calc-field { margin-top: 18px; padding-top: 17px; border-top: 1px solid #302f29; }
+    .calc-field > label, .calc-label-row label, .calc-group-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #e8e4da;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+    .calc-select {
+      width: 100%;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 1px solid #403e36;
+      border-radius: 6px;
+      background: #20201b;
+      color: var(--text);
+      font: inherit;
+      font-size: .85rem;
+    }
+    .calc-select:focus-visible, .calc-range:focus-visible { outline: 2px solid #b39b6c; outline-offset: 3px; }
+    .calc-hint { margin: 7px 0 0; color: #979287; font-size: .76rem; line-height: 1.5; }
+    .calc-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .calc-label-row label { margin-bottom: 0; }
+    .calc-label-row output { color: #c5ae80; font-family: var(--font-display); font-size: 1rem; font-weight: 650; }
+    .calc-range { width: 100%; margin: 14px 0 5px; accent-color: #b39b6c; cursor: pointer; }
+    .calc-range-labels { display: flex; justify-content: space-between; color: #77736a; font-size: .7rem; }
+    .calc-options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .calc-addons { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .calc-addon {
+      display: flex;
+      min-width: 0;
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 52px;
+      padding: 9px 10px;
+      border: 1px solid #35332d;
+      border-radius: 6px;
+      background: #1d1c18;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .calc-addon:has(input:checked) { border-color: #8d7952; background: rgba(179,155,108,.09); }
+    .calc-addon input { flex: 0 0 auto; margin: 2px 0 0; accent-color: #b39b6c; }
+    .calc-addon span { display: grid; min-width: 0; gap: 2px; }
+    .calc-addon strong { color: #ded9ce; font-size: .75rem; font-weight: 600; line-height: 1.35; }
+    .calc-addon small { color: #918c81; font-size: .67rem; line-height: 1.35; }
+    .calc-result {
+      position: sticky;
+      top: 0;
+      padding: 18px;
+      border: 1px solid #423d31;
+      border-radius: 8px;
+      background: #222018;
+    }
+    .result-kicker { color: #b39b6c; font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .result-caption { margin: 18px 0 6px; color: #aaa59a; font-size: .77rem; }
+    .result-price { color: #f0ece2; font-family: var(--font-display); font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.25; }
+    .result-detail { margin: 9px 0 0; color: #aaa59a; font-size: .74rem; line-height: 1.55; }
+    .result-divider { height: 1px; margin: 17px 0; background: #403c31; }
+    .result-small { margin: 0 0 15px; color: #969084; font-size: .73rem; line-height: 1.6; }
+    .result-button { width: 100%; min-height: 43px; padding: 10px 12px; font-size: .82rem; }
+    .result-footnote { display: block; margin-top: 10px; color: #817d74; font-size: .66rem; line-height: 1.45; }
+    @media (max-width: 760px) {
+      .pricing-intro { align-items: flex-start; flex-direction: column; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .calc-result { position: static; }
+      .price-modal { max-height: 92dvh; }
+      .modal-card { max-height: 92dvh; }
+    }
+    @media (max-width: 540px) {
+      .pricing-intro { padding: 20px; }
+      .calculator-open { width: 100%; }
+      .modal-head { padding: 20px 18px 16px; }
+      .modal-body { padding: 17px 18px 20px; }
+      .calc-options-row { grid-template-columns: 1fr; gap: 14px; }
+      .calc-addons { grid-template-columns: 1fr 1fr; }
+      .calc-addon { min-height: 56px; padding: 8px; }
+      .calc-addon strong { font-size: .71rem; }
+      .calc-addon small { font-size: .63rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .price-modal[open] { animation: none; }
+      .calculator-open, .modal-close, .calc-addon { transition: none; }
+      .marquee-track { animation: none !important; transform: none !important; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-meta reveal">
+        <span>Senior Web Designer</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>В дизайне с 2021 года</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>Открыта к проектам</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line"><span class="word">Виктория</span></span>
+        <span class="line"><span class="word"><span class="accent">Дементьева</span>.</span></span>
+      </h1>
+
+      <div class="reveal delay-1">
+        <p class="hero-desc">
+          Senior Web Designer · в веб-дизайне с 2021 года. <strong>Проектирую сайты и интерфейсы — от структуры и пользовательских сценариев до цельного визуального решения.</strong>
+        </p>
+      </div>
+
+      <div class="hero-actions reveal delay-2">
+        <a class="hero-action hero-action--primary" href="#projects">Смотреть проекты <span aria-hidden="true">↘</span></a>
+        <a class="hero-action" href="#pricing">Узнать стоимость <span aria-hidden="true">↘</span></a>
+        <a class="hero-action" href="#contacts">Связаться <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <a class="scroll-indicator" href="#about" aria-label="Перейти к разделу «Обо мне»">Листать</a>
+  </header>
+
+  <div class="marquee" aria-label="Технологии и инструменты">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">Web Design</span>
+        <span class="marquee-item">Figma</span>
+        <span class="marquee-item">Art Direction</span>
+        <span class="marquee-item">UI / UX</span>
+        <span class="marquee-item">Prototyping</span>
+        <span class="marquee-item">Responsive Design</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-item">Web Design</span>
+        <span class="marquee-item">Figma</span>
+        <span class="marquee-item">Art Direction</span>
+        <span class="marquee-item">UI / UX</span>
+        <span class="marquee-item">Prototyping</span>
+        <span class="marquee-item">Responsive Design</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section id="about">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="section-title">Обо <span class="accent">мне</span></h2>
+          <span class="section-kicker">01 / Знакомство</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal delay-1">
+            <p class="about-lead">Соединяю сильную визуальную идею с понятной логикой и вниманием к деталям.</p>
+          </div>
+          <div class="about-text reveal delay-2">
+            <p>В веб-дизайне с 2021 года. Работаю с лендингами, многостраничными сайтами, интернет-магазинами и цифровыми продуктами. Сначала разбираюсь в задаче и аудитории — только потом выбираю визуальное направление.</p>
+            <span class="about-highlight">Сильный дизайн не спорит с содержанием: он помогает бренду звучать узнаваемо, а человеку — быстро находить главное.</span>
+            <p>Веду проект от первых схем до готового макета в Figma: продумываю композицию, типографику, адаптивные версии и состояния элементов. Люблю ясные решения, спокойную коммуникацию и работу без визуального шума.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="section-title">Опыт <span class="accent">с 2021 года</span></h2>
+          <span class="section-kicker">Senior Web Designer · мой подход</span>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item reveal delay-1">
+            <div class="exp-year">01</div>
+            <div class="exp-content">
+              <h3>Погружение в задачу</h3>
+              <span class="company">Цель · Аудитория · Сценарий</span>
+              <p>Погружаюсь в продукт и аудиторию, уточняю задачу и собираю логику страницы. Важно, чтобы пользователь быстро понимал, куда попал и что делать дальше.</p>
+            </div>
+            <span class="exp-arrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="exp-item reveal delay-2">
+            <div class="exp-year">02</div>
+            <div class="exp-content">
+              <h3>Визуальная концепция</h3>
+              <span class="company">Сетка · Типографика · Арт-дирекшен</span>
+              <p>Ищу направление, которое подходит именно этому бренду: работаю с сеткой, шрифтами, цветом и изображениями. Не использую один и тот же визуальный рецепт для разных задач.</p>
+            </div>
+            <span class="exp-arrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="exp-item reveal delay-3">
+            <div class="exp-year">03</div>
+            <div class="exp-content">
+              <h3>Финальная сборка</h3>
+              <span class="company">Адаптивность · Состояния · Детали</span>
+              <p>Довожу макет до рабочего состояния: проверяю мобильную версию, состояния элементов и детали интерфейса. Передаю в разработку аккуратно собранный файл Figma.</p>
+            </div>
+            <span class="exp-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="section-title">Избранные <span class="accent">проекты</span></h2>
+          <span class="section-kicker">03 / Работы</span>
+          <span class="section-kicker" style="letter-spacing:0; text-transform:none; max-width:320px; text-align:right">Концепт-проекты, созданные для демонстрации подхода и навыков</span>
+        </div>
+
+        <div class="projects-grid">
+          <a href="project-orbit.html" class="project-card reveal delay-1" aria-label="Крипто-дашборд — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=82)"><span>01 / DATA & FINANCE</span></div><div class="project-top"><span class="project-index">01 / 08</span><span class="project-type">Web application</span></div>
+            <div class="project-info">
+              <h3>Крипто-дашборд</h3>
+              <p>Финансовый дашборд с ясной иерархией данных, лаконичной аналитикой и тёмной визуальной системой.</p>
+              <div class="tech-stack"><span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">D3.js</span></div>
+              <span class="project-link">Открыть проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-morrow.html" class="project-card reveal delay-2" aria-label="EcoMarket — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=82)"><span>02 / EDITORIAL COMMERCE</span></div><div class="project-top"><span class="project-index">02 / 08</span><span class="project-type">E-commerce</span></div>
+            <div class="project-info">
+              <h3>EcoMarket</h3>
+              <p>Магазин повседневных товаров с тёплой редакционной подачей, фильтрами каталога и демонстрационной корзиной.</p>
+              <div class="tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">Tailwind</span><span class="tech-tag">Stripe</span></div>
+              <span class="project-link">Посмотреть проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-care.html" class="project-card reveal delay-3" aria-label="Портал телемедицины — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=82)"><span>03 / PATIENT EXPERIENCE</span></div><div class="project-top"><span class="project-index">03 / 08</span><span class="project-type">Healthcare</span></div>
+            <div class="project-info">
+              <h3>Телемедицина</h3>
+              <p>Сервис записи к специалистам: спокойная визуальная система, профили врачей и понятный сценарий выбора времени.</p>
+              <div class="tech-stack"><span class="tech-tag">Vue 3</span><span class="tech-tag">WebRTC</span><span class="tech-tag">Node.js</span></div>
+              <span class="project-link">Открыть проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-tishe.html" class="project-card reveal delay-1" aria-label="Промо-сайт жилого комплекса — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=82)"><span>04 / ARCHITECTURE</span></div><div class="project-top"><span class="project-index">04 / 08</span><span class="project-type">Landing page</span></div>
+            <div class="project-info">
+              <h3>Премиальный ЖК</h3>
+              <p>Архитектурный сайт клубного дома с крупной фотографией, журнальной типографикой и вниманием к атмосфере места.</p>
+              <div class="tech-stack"><span class="tech-tag">Three.js</span><span class="tech-tag">GSAP</span><span class="tech-tag">React</span></div>
+              <span class="project-link">Открыть проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-sense.html" class="project-card reveal delay-2" aria-label="LMS-платформа — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=82)"><span>05 / LEARNING PRODUCT</span></div><div class="project-top"><span class="project-index">05 / 08</span><span class="project-type">EdTech</span></div>
+            <div class="project-info">
+              <h3>LMS-платформа</h3>
+              <p>Учебная платформа с личным кабинетом, понятным прогрессом и акцентом на самостоятельный темп обучения.</p>
+              <div class="tech-stack"><span class="tech-tag">React</span><span class="tech-tag">Redux</span><span class="tech-tag">Firebase</span></div>
+              <span class="project-link">Открыть проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-port.html" class="project-card reveal delay-3" aria-label="CRM для логистики — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=82)"><span>06 / OPERATIONS</span></div><div class="project-top"><span class="project-index">06 / 08</span><span class="project-type">CRM</span></div>
+            <div class="project-info">
+              <h3>CRM для логистики</h3>
+              <p>Операционная панель логистической команды: статусы рейсов, схематичная карта маршрутов и задачи смены.</p>
+              <div class="tech-stack"><span class="tech-tag">Vue 3</span><span class="tech-tag">Vuetify</span><span class="tech-tag">TypeScript</span></div>
+              <span class="project-link">Демо-версия <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-form.html" class="project-card reveal delay-1" aria-label="AI Image Generator — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=82)"><span>07 / CREATIVE TOOL</span></div><div class="project-top"><span class="project-index">07 / 08</span><span class="project-type">AI tool</span></div>
+            <div class="project-info">
+              <h3>AI Image Generator</h3>
+              <p>Креативный инструмент для визуальных поисков: поле промпта, настройки направления и доска вдохновения.</p>
+              <div class="tech-stack"><span class="tech-tag">React</span><span class="tech-tag">Framer Motion</span><span class="tech-tag">OpenAI</span></div>
+              <span class="project-link">Изучить проект <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a href="project-objects.html" class="project-card reveal delay-2" aria-label="NFT-маркетплейс — открыть страницу проекта">
+            <div class="project-preview" style="--preview-image:url(https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=82)"><span>08 / DIGITAL ART</span></div><div class="project-top"><span class="project-index">08 / 08</span><span class="project-type">Web3</span></div>
+            <div class="project-info">
+              <h3>NFT-маркетплейс</h3>
+              <p>Кураторский маркетплейс цифрового искусства с редакционной подачей, фильтрами и карточками коллекционных работ.</p>
+              <div class="tech-stack"><span class="tech-tag">Figma</span><span class="tech-tag">Web3.js</span><span class="tech-tag">SCSS</span></div>
+              <span class="project-link">Смотреть макет <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="pricing" class="pricing-section">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="section-title">Рассчитать <span class="accent">стоимость</span></h2>
+          <span class="section-kicker">04 / Предварительная оценка</span>
+        </div>
+
+        <div class="pricing-intro reveal">
+          <div>
+            <p>Необязательно разбираться в тарифах. Выберите задачу и пару деталей — покажу примерный диапазон стоимости.</p>
+            <span class="pricing-note">Расчёт занимает около минуты. Точная смета — после обсуждения проекта.</span>
+          </div>
+          <button class="calculator-open" id="open-price-modal" type="button">Рассчитать проект <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <dialog class="price-modal" id="price-modal" aria-labelledby="calc-title">
+        <div class="modal-card">
+          <header class="modal-head">
+            <div>
+              <span class="modal-kicker">Предварительный расчёт</span>
+              <h2 class="modal-title" id="calc-title">Что будем делать?</h2>
+              <p class="modal-subtitle">Выберите основные параметры. Сумма справа — ориентир, а не окончательная смета.</p>
+            </div>
+            <button class="modal-close" id="close-price-modal" type="button" aria-label="Закрыть калькулятор">×</button>
+          </header>
+
+          <div class="modal-body">
+            <div class="calc-grid">
+              <div class="calc-fields">
+                <div class="calc-field">
+                  <label for="calc-service">Тип задачи</label>
+                  <select id="calc-service" class="calc-select">
+                    <optgroup label="Сайты и цифровые продукты">
+                      <option value="landing">Лендинг / промостраница</option>
+                      <option value="multi">Многостраничный сайт</option>
+                      <option value="shop">Интернет-магазин</option>
+                      <option value="redesign">Редизайн существующего сайта</option>
+                      <option value="webapp">Веб-сервис / личный кабинет</option>
+                      <option value="dashboard">Дашборд / CRM / админ-панель</option>
+                      <option value="mobile">Мобильное приложение</option>
+                    </optgroup>
+                    <optgroup label="Графика и оформление">
+                      <option value="marketplace">Карточки Wildberries / Ozon</option>
+                      <option value="marketplace-store">Дизайн магазина на маркетплейсе</option>
+                      <option value="taplink">Taplink / мини-сайт</option>
+                      <option value="social">Оформление соцсетей</option>
+                      <option value="banners">Баннеры и рекламные креативы</option>
+                      <option value="presentation">Презентация / pitch deck</option>
+                      <option value="email">Email-рассылка</option>
+                    </optgroup>
+                    <optgroup label="UX и дизайн-системы">
+                      <option value="prototype">UX-прототип / пользовательский сценарий</option>
+                      <option value="audit">UX/UI-аудит</option>
+                      <option value="uikit">UI-kit / дизайн-система</option>
+                      <option value="icons">Иконки и графические элементы</option>
+                      <option value="screen">Отдельный экран / блок</option>
+                    </optgroup>
+                    <optgroup label="Брендинг">
+                      <option value="identity">Базовый фирменный стиль</option>
+                      <option value="logo">Логотип</option>
+                    </optgroup>
+                  </select>
+                  <p class="calc-hint" id="calc-description">Структура, визуальная концепция и дизайн одной страницы.</p>
+                </div>
+
+                <div class="calc-field">
+                  <div class="calc-label-row">
+                    <label for="calc-quantity" id="calc-quantity-label">Количество блоков</label>
+                    <output id="calc-quantity-value" for="calc-quantity">8</output>
+                  </div>
+                  <input id="calc-quantity" class="calc-range" type="range" min="4" max="16" value="8" step="1">
+                  <div class="calc-range-labels"><span id="calc-min-label">4</span><span id="calc-max-label">16</span></div>
+                </div>
+
+                <div class="calc-field calc-options-row">
+                  <div>
+                    <label for="calc-complexity">Сложность</label>
+                    <select id="calc-complexity" class="calc-select">
+                      <option value="0.85">Простая</option>
+                      <option value="1" selected>Стандартная</option>
+                      <option value="1.25">Продвинутая</option>
+                      <option value="1.5">Сложная</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="calc-adaptive">Адаптация</label>
+                    <select id="calc-adaptive" class="calc-select">
+                      <option value="1">Только desktop</option>
+                      <option value="1.15" selected>Desktop + mobile</option>
+                      <option value="1.28">Desktop + tablet + mobile</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="calc-field">
+                  <label for="calc-materials">Материалы и контент</label>
+                  <select id="calc-materials" class="calc-select">
+                    <option value="1">Тексты и материалы готовы</option>
+                    <option value="1.08">Нужна помощь с подбором материалов</option>
+                    <option value="1.18">Нужно помочь со структурой и текстом</option>
+                  </select>
+                </div>
+
+                <div class="calc-field">
+                  <span class="calc-group-label">Что ещё понадобится?</span>
+                  <div class="calc-addons">
+                    <label class="calc-addon"><input type="checkbox" value="research"><span><strong>Исследование и референсы</strong><small>Погружение в задачу и визуальное направление</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="wireframes"><span><strong>Прототипирование</strong><small>Логика и расположение блоков</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="prototype"><span><strong>Кликабельный прототип</strong><small>Связанные экраны и переходы</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="uikit"><span><strong>UI-kit и компоненты</strong><small>Стили, кнопки, поля и состояния</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="motion"><span><strong>Анимации</strong><small>Микровзаимодействия и переходы</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="copy"><span><strong>Редактура текстов</strong><small>Помощь с текстовым наполнением</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="imagery"><span><strong>Подбор изображений</strong><small>Поиск фото и визуальных материалов</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="handoff"><span><strong>Подготовка к передаче</strong><small>Описание компонентов и спецификация</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="revisions"><span><strong>Дополнительный раунд правок</strong><small>Сверх базового согласования</small></span></label>
+                    <label class="calc-addon"><input type="checkbox" value="rush"><span><strong>Срочный запуск</strong><small>При наличии свободного времени</small></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="calc-result" aria-live="polite" aria-atomic="true">
+                <span class="result-kicker">Ориентир по бюджету</span>
+                <p class="result-caption">Предварительная стоимость</p>
+                <div class="result-price" id="calc-price">28 000 — 64 000 ₽</div>
+                <p class="result-detail" id="calc-breakdown">Лендинг · 8 блоков · стандартная сложность</p>
+                <div class="result-divider"></div>
+                <p class="result-small">Расчёт примерный. После обсуждения задачи уточню объём и подготовлю точную смету.</p>
+                <a class="hero-action hero-action--primary result-button" id="calc-contact" href="https://t.me/superficial_genius" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <span class="result-footnote">Стоимость указана в рублях и относится к дизайну. Вёрстка и разработка не включены.</span>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="contacts" class="contact">
+      <div class="wrap">
+        <h2 class="contact-title reveal">Давайте<br><span class="accent">работать</span> вместе</h2>
+        <p class="contact-note reveal delay-1">Есть задача или идея? Напишите — обсудим, чем я могу помочь вашему проекту.</p>
+        <div class="contact-links reveal delay-2">
+          <a href="mailto:vika.dementeva.07@list.ru" class="contact-link">Email <span aria-hidden="true">↗</span></a>
+          <a href="tel:+79114998132" class="contact-link">Телефон <span aria-hidden="true">↗</span></a>
+          <a href="https://t.me/superficial_genius" target="_blank" rel="noopener noreferrer" class="contact-link">Telegram <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/vika-dementeva" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h2>Виктория Дементьева</h2>
+          <p>Senior Web Designer. В веб-дизайне с 2021 года. Проектирую сайты и интерфейсы — от структуры до аккуратного макета в Figma.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Дополнительная навигация">
+          <div class="footer-col">
+            <h3>Навигация</h3>
+            <ul>
+              <li><a href="#about">Обо мне</a></li>
+              <li><a href="#experience">Опыт и подход</a></li>
+              <li><a href="#projects">Проекты</a></li>
+              <li><a href="#pricing">Стоимость</a></li>
+              <li><a href="#contacts">Контакты</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>На связи</h3>
+            <ul>
+              <li><a href="mailto:vika.dementeva.07@list.ru">Email</a></li>
+              <li><a href="https://t.me/superficial_genius" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+              <li><a href="https://github.com/vika-dementeva" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Виктория Дементьева</span>
+        <span>Веб-дизайн · UI / UX · Figma</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Появление блоков при прокрутке. При отключённом JS весь контент остаётся видимым.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+      document.documentElement.classList.add('js');
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach((element) => {
+        revealObserver.observe(element);
+      });
+    }
+
+
+
+    // Калькулятор: цены ориентировочные, окончательная смета согласуется отдельно.
+    const priceServices = {
+      landing: { label: 'Лендинг', unit: 'блоков', min: 4, max: 16, value: 8, rateMin: 2500, rateMax: 5500, floor: 14000, description: 'Структура, визуальная концепция и дизайн одной посадочной страницы.' },
+      multi: { label: 'Многостраничный сайт', unit: 'страниц', min: 2, max: 15, value: 5, rateMin: 6500, rateMax: 14000, floor: 28000, description: 'Главная и внутренние страницы в единой визуальной системе.' },
+      shop: { label: 'Интернет-магазин', unit: 'типов страниц', min: 3, max: 14, value: 6, rateMin: 8000, rateMax: 18000, floor: 42000, description: 'Каталог, карточка товара, корзина и важные сценарии покупки.' },
+      redesign: { label: 'Редизайн сайта', unit: 'страниц', min: 1, max: 16, value: 5, rateMin: 5000, rateMax: 12000, floor: 16000, description: 'Обновление структуры и визуального языка существующего сайта.' },
+      webapp: { label: 'Веб-сервис / личный кабинет', unit: 'экранов', min: 3, max: 30, value: 10, rateMin: 5000, rateMax: 12500, floor: 25000, description: 'Пользовательские сценарии, формы, состояния и логика продукта.' },
+      dashboard: { label: 'Дашборд / CRM / админ-панель', unit: 'экранов', min: 3, max: 30, value: 8, rateMin: 5500, rateMax: 13500, floor: 26000, description: 'Рабочие интерфейсы с таблицами, фильтрами, данными и ролями.' },
+      mobile: { label: 'Мобильное приложение', unit: 'экранов', min: 4, max: 32, value: 10, rateMin: 3500, rateMax: 8500, floor: 22000, description: 'UI/UX мобильного продукта для основных пользовательских сценариев.' },
+      marketplace: { label: 'Карточки маркетплейса', unit: 'товаров', min: 1, max: 25, value: 1, rateMin: 3500, rateMax: 8500, floor: 4500, description: 'Комплект слайдов для одного товара. Съёмка и сложная 3D-графика отдельно.' },
+      'marketplace-store': { label: 'Дизайн магазина на маркетплейсе', unit: 'разделов', min: 2, max: 12, value: 5, rateMin: 2500, rateMax: 6500, floor: 9000, description: 'Оформление витрины, баннеров и визуальной системы магазина.' },
+      taplink: { label: 'Taplink / мини-сайт', unit: 'экранов', min: 1, max: 6, value: 2, rateMin: 4000, rateMax: 9500, floor: 6000, description: 'Компактная страница с навигацией, предложением и контактами.' },
+      social: { label: 'Оформление соцсетей', unit: 'макетов', min: 3, max: 30, value: 8, rateMin: 1000, rateMax: 2800, floor: 5000, description: 'Обложки, шаблоны публикаций и визуальные элементы профиля.' },
+      banners: { label: 'Баннеры и рекламные креативы', unit: 'макетов', min: 1, max: 25, value: 4, rateMin: 1200, rateMax: 3800, floor: 2500, description: 'Графика для рекламных кампаний, сайтов и социальных сетей.' },
+      presentation: { label: 'Презентация / pitch deck', unit: 'слайдов', min: 5, max: 50, value: 12, rateMin: 800, rateMax: 2500, floor: 7000, description: 'Слайды в единой системе с аккуратной типографикой и инфографикой.' },
+      email: { label: 'Email-рассылка', unit: 'шаблонов', min: 1, max: 10, value: 2, rateMin: 2500, rateMax: 6000, floor: 5000, description: 'Дизайн адаптивных писем для рассылки и сервисных уведомлений.' },
+      prototype: { label: 'UX-прототип / сценарий', unit: 'сценариев', min: 1, max: 12, value: 3, rateMin: 2500, rateMax: 6500, floor: 6000, description: 'Пользовательские маршруты, структура и черновые прототипы.' },
+      audit: { label: 'UX/UI-аудит', unit: 'страниц', min: 1, max: 20, value: 5, rateMin: 1800, rateMax: 4500, floor: 6000, description: 'Разбор интерфейса и список практических улучшений по приоритетам.' },
+      uikit: { label: 'UI-kit / дизайн-система', unit: 'групп компонентов', min: 1, max: 12, value: 4, rateMin: 4500, rateMax: 12000, floor: 9000, description: 'Компоненты, состояния, стили и правила для целостного интерфейса.' },
+      icons: { label: 'Иконки и графические элементы', unit: 'элементов', min: 5, max: 60, value: 12, rateMin: 350, rateMax: 900, floor: 3000, description: 'Набор иконок или небольших графических элементов в одном стиле.' },
+      screen: { label: 'Отдельный экран / блок', unit: 'экранов', min: 1, max: 20, value: 1, rateMin: 3500, rateMax: 9000, floor: 4000, description: 'Один самостоятельный экран или секция с проработанной композицией.' },
+      identity: { label: 'Базовый фирменный стиль', unit: 'носителей', min: 2, max: 12, value: 5, rateMin: 3500, rateMax: 8500, floor: 14000, description: 'Основные визуальные правила и несколько примеров их применения.' },
+      logo: { label: 'Логотип', unit: 'направлений', min: 1, max: 4, value: 2, rateMin: 6500, rateMax: 16000, floor: 10000, description: 'Разработка концепций логотипа и подготовка финальных файлов.' }
+    };
+
+    const serviceSelect = document.getElementById('calc-service');
+    const quantityInput = document.getElementById('calc-quantity');
+    const quantityLabel = document.getElementById('calc-quantity-label');
+    const quantityValue = document.getElementById('calc-quantity-value');
+    const description = document.getElementById('calc-description');
+    const priceOutput = document.getElementById('calc-price');
+    const breakdown = document.getElementById('calc-breakdown');
+    const requestLink = document.getElementById('calc-contact');
+    const priceModal = document.getElementById('price-modal');
+    const openPriceModal = document.getElementById('open-price-modal');
+    const closePriceModal = document.getElementById('close-price-modal');
+
+    const addonPricing = {
+      research: { name: 'Исследование и референсы', percent: 0.08 },
+      wireframes: { name: 'Прототипирование', percent: 0.10 },
+      prototype: { name: 'Кликабельный прототип', percent: 0.10 },
+      uikit: { name: 'UI-kit и компоненты', percent: 0.15 },
+      motion: { name: 'Анимации', percent: 0.10 },
+      copy: { name: 'Редактура текстов', fixedMin: 4000, fixedMax: 10000 },
+      imagery: { name: 'Подбор изображений', fixedMin: 2500, fixedMax: 6500 },
+      handoff: { name: 'Подготовка к передаче', percent: 0.07 },
+      revisions: { name: 'Дополнительный раунд правок', fixedMin: 2500, fixedMax: 6000 },
+      rush: { name: 'Срочный запуск', percent: 0.25 }
+    };
+
+    const formatMoney = (value) => `${Math.round(value / 500) * 500}`.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+
+    function updateServiceControls() {
+      const service = priceServices[serviceSelect.value];
+      quantityInput.min = service.min;
+      quantityInput.max = service.max;
+      quantityInput.value = service.value;
+      quantityLabel.textContent = `Количество: ${service.unit}`;
+      quantityValue.textContent = service.value;
+      document.getElementById('calc-min-label').textContent = service.min;
+      document.getElementById('calc-max-label').textContent = service.max;
+      description.textContent = service.description;
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const service = priceServices[serviceSelect.value];
+      const quantity = Number(quantityInput.value);
+      const complexity = Number(document.getElementById('calc-complexity').value);
+      const adaptive = Number(document.getElementById('calc-adaptive').value);
+      const materials = Number(document.getElementById('calc-materials').value);
+      const selectedAddons = [...document.querySelectorAll('.calc-addon input:checked')].map((item) => item.value);
+
+      let low = Math.max(service.floor, service.rateMin * quantity);
+      let high = Math.max(service.floor * 1.65, service.rateMax * quantity);
+      const multiplier = complexity * adaptive * materials;
+      low *= multiplier;
+      high *= multiplier;
+
+      let percentage = 0;
+      let fixedLow = 0;
+      let fixedHigh = 0;
+      selectedAddons.forEach((key) => {
+        const addon = addonPricing[key];
+        if (!addon) return;
+        percentage += addon.percent || 0;
+        fixedLow += addon.fixedMin || 0;
+        fixedHigh += addon.fixedMax || 0;
+      });
+      low = low * (1 + percentage) + fixedLow;
+      high = high * (1 + percentage) + fixedHigh;
+
+      quantityValue.textContent = quantity;
+      const complexityName = document.getElementById('calc-complexity').selectedOptions[0].textContent.toLowerCase();
+      const adaptiveName = document.getElementById('calc-adaptive').selectedOptions[0].textContent.toLowerCase();
+      priceOutput.textContent = `${formatMoney(low)} — ${formatMoney(high)}`;
+      breakdown.textContent = `${service.label} · ${quantity} ${service.unit} · ${complexityName} · ${adaptiveName}`;
+
+      const addonText = selectedAddons.map((key) => addonPricing[key]?.name).filter(Boolean).join(', ');
+      const materialName = document.getElementById('calc-materials').selectedOptions[0].textContent;
+      const message = encodeURIComponent(
+        `Здравствуйте! Хочу обсудить дизайн-проект.\n\nТип задачи: ${service.label}\nОбъём: ${quantity} ${service.unit}\nСложность: ${complexityName}\nАдаптация: ${adaptiveName}\nМатериалы: ${materialName}\nДополнительно: ${addonText || 'не выбрано'}\nПредварительный ориентир: ${formatMoney(low)} — ${formatMoney(high)}\n\nРасскажите, пожалуйста, что ещё нужно уточнить для точной оценки.`
+      );
+      // Открываем личный чат Telegram и подставляем туда сформированную заявку.
+      requestLink.href = `https://t.me/superficial_genius?text=${message}`;
+    }
+
+    if (serviceSelect && quantityInput) {
+      serviceSelect.addEventListener('change', updateServiceControls);
+      quantityInput.addEventListener('input', updateEstimate);
+      document.getElementById('calc-complexity').addEventListener('change', updateEstimate);
+      document.getElementById('calc-adaptive').addEventListener('change', updateEstimate);
+      document.getElementById('calc-materials').addEventListener('change', updateEstimate);
+      document.querySelectorAll('.calc-addon input').forEach((input) => input.addEventListener('change', updateEstimate));
+      updateServiceControls();
+    }
+
+    // Нативный dialog даёт затемнение фона, блокировку прокрутки и закрытие по Esc.
+    if (priceModal && openPriceModal && closePriceModal) {
+      openPriceModal.addEventListener('click', () => {
+        if (typeof priceModal.showModal === 'function') priceModal.showModal();
+        else priceModal.setAttribute('open', '');
+      });
+      closePriceModal.addEventListener('click', () => priceModal.close());
+      priceModal.addEventListener('click', (event) => {
+        if (event.target === priceModal) priceModal.close();
+      });
+      priceModal.addEventListener('close', () => openPriceModal.focus());
+    }
+  </script>
+</body>
+</html>
